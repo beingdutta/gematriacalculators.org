@@ -647,7 +647,12 @@ document.addEventListener('DOMContentLoaded', () => {
       card.remove();
     });
 
-    container.appendChild(card);
+    var btnRow = container.querySelector('.button-container');
+    if (btnRow) {
+      btnRow.insertAdjacentElement('beforebegin', card);
+    } else {
+      container.appendChild(card);
+    }
   }
 
   window.scheduleDonatePrompt = function (resultDiv) {
