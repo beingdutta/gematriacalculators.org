@@ -116,7 +116,7 @@
     <link rel="stylesheet" href="/styles/more-tools.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
-    <script src="/scripts/index.js"></script>
+    <script src="/scripts/index.js?v=20261228"></script>
 </head>
 <body>
     <?php require_once __DIR__ . '/../navigation/header.php'; ?>

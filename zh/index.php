@@ -353,7 +353,7 @@
             <div class="copyright">© <?= date('Y') ?> gematriacalculators.org</div>
         </footer>
     </div>
-    <script src="/scripts/index.js"></script>
+    <script src="/scripts/index.js?v=20261228"></script>
     <script>
       window.GematriaLang = {
         loadingPhrases: <?= json_encode($loadingPhrases) ?>,

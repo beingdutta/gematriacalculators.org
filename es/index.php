@@ -447,7 +447,7 @@
         resultHeaderPrefix: "Resultado de Gematría para: "
       };
     </script>
-    <script src="/scripts/index.js"></script>
+    <script src="/scripts/index.js?v=20261228"></script>
 
 </body>
 </html>
