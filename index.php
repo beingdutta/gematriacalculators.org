@@ -73,8 +73,8 @@
     <meta name="keywords" content="gematria calculator, free gematria calculator, gematria calculator online, gematria calculator italiano, gematria-rechner deutsch, гематрия калькулятор, calculadora de gematría hebrea, simple gematria calculator, name numerology calculator, loshu grid calculator, life path number calculator, kua number calculator, angel number decoder">
 
     <!-- Static/clean SEO -->
-    <title>Gematria Calculator | Free Online Gematria, Name Numerology, Loshu Grid, Life Path, Kua Number, Angel Number Decoder</title>
-    <meta name="description" content="Free gematria calculator – instantly calculate gematria values for any word, name, or phrase. Includes name numerology, loshu grid, life path number, kua number, angel number decoder, and more. Top-rated gematria calculator for English, Italian, German, Spanish, Russian.">
+    <title>Gematria Calculator — Free English, Hebrew &amp; Simple Tool</title>
+    <meta name="description" content="Free gematria calculator for English, Hebrew, and Simple Gematria. Instantly calculate values for any word, name, or phrase. Includes decoder, name numerology, and Bible tools.">
     <link rel="canonical" href="<?= htmlspecialchars($canonicalUrl, ENT_QUOTES, 'UTF-8'); ?>">
 
     <!-- Open Graph -->
@@ -94,17 +94,17 @@
     <?php
       $qs = !empty($inputRaw) ? '?input=' . rawurlencode($inputRaw) : '';
     ?>
-    <link rel="alternate" hreflang="en" href="<?= $BASE_URL . ltrim($qs, '?') ?>">
-    <link rel="alternate" hreflang="ru" href="<?= $BASE_URL . 'ru/' . ltrim($qs, '?') ?>">
-    <link rel="alternate" hreflang="de" href="<?= $BASE_URL . 'de/' . ltrim($qs, '?') ?>">
-    <link rel="alternate" hreflang="es" href="<?= $BASE_URL . 'es/' . ltrim($qs, '?') ?>">
-    <link rel="alternate" hreflang="pt" href="<?= $BASE_URL . 'pt/' . ltrim($qs, '?') ?>">
-    <link rel="alternate" hreflang="it" href="<?= $BASE_URL . 'it/' . ltrim($qs, '?') ?>">
-    <link rel="alternate" hreflang="iw" href="<?= $BASE_URL . 'iw/' . ltrim($qs, '?') ?>">
-    <link rel="alternate" hreflang="pl" href="<?= $BASE_URL . 'pl/' . ltrim($qs, '?') ?>">
-    <link rel="alternate" hreflang="zh" href="<?= $BASE_URL . 'zh/' . ltrim($qs, '?') ?>">
-    <link rel="alternate" hreflang="vi" href="<?= $BASE_URL . 'vi/' . ltrim($qs, '?') ?>">
-    <link rel="alternate" hreflang="x-default" href="<?= $BASE_URL . ltrim($qs, '?') ?>"> <!-- x-default should point to the primary version -->
+    <link rel="alternate" hreflang="en" href="<?= $BASE_URL . $qs ?>">
+    <link rel="alternate" hreflang="ru" href="<?= $BASE_URL . 'ru/' . $qs ?>">
+    <link rel="alternate" hreflang="de" href="<?= $BASE_URL . 'de/' . $qs ?>">
+    <link rel="alternate" hreflang="es" href="<?= $BASE_URL . 'es/' . $qs ?>">
+    <link rel="alternate" hreflang="pt" href="<?= $BASE_URL . 'pt/' . $qs ?>">
+    <link rel="alternate" hreflang="it" href="<?= $BASE_URL . 'it/' . $qs ?>">
+    <link rel="alternate" hreflang="iw" href="<?= $BASE_URL . 'iw/' . $qs ?>">
+    <link rel="alternate" hreflang="pl" href="<?= $BASE_URL . 'pl/' . $qs ?>">
+    <link rel="alternate" hreflang="zh" href="<?= $BASE_URL . 'zh/' . $qs ?>">
+    <link rel="alternate" hreflang="vi" href="<?= $BASE_URL . 'vi/' . $qs ?>">
+    <link rel="alternate" hreflang="x-default" href="<?= $BASE_URL . $qs ?>"> <!-- x-default should point to the primary version -->
 
 
     <!-- Enhanced JSON-LD: WebApplication schema for a calculator -->
@@ -256,12 +256,12 @@
             <div class="tool-grid">
                 <?php
                     $tools = [
-                        ['title' => 'Simple Vastu Score Calculator', 'desc' => 'Get a quick Vastu compliance score for your home.', 'icon' => '<i class="fa-solid fa-house"></i>', 'url' => '/more-tools/simple-vastu-score-calculator.php'],
-                        ['title' => 'Kua Number Calculator', 'desc' => 'Find your Feng Shui lucky directions for success.', 'icon' => '<i class="fa-solid fa-compass"></i>', 'url' => '/more-tools/kua-number-calculator.php'],
+                        ['title' => 'Simple Vastu Score Calculator', 'desc' => 'Get a quick Vastu compliance score for your home.', 'icon' => '<i class="fa-solid fa-house"></i>', 'url' => '/more-tools/simple-vastu-score-calculator/'],
+                        ['title' => 'Kua Number Calculator', 'desc' => 'Find your Feng Shui lucky directions for success.', 'icon' => '<i class="fa-solid fa-compass"></i>', 'url' => '/more-tools/kua-number-calculator/'],
                         ['title' => 'Angel Number Decoder', 'desc' => 'Uncover messages from the universe in numbers.', 'icon' => '<i class="fa-solid fa-wand-magic-sparkles"></i>', 'url' => '/more-tools/angel-number-decoder/'],
-                        ['title' => 'Life Path Number Calculator', 'desc' => 'Discover your core destiny from your birth date.', 'icon' => '<i class="fa-solid fa-route"></i>', 'url' => '/more-tools/life-path-number-calculator.php'],
-                        ['title' => 'Loshu Grid Calculator', 'desc' => 'Map out your numerological energy grid.', 'icon' => '<i class="fa-solid fa-table-cells"></i>', 'url' => '/more-tools/loshu-grid.php'],
-                        ['title' => 'Name Numerology Calculator', 'desc' => 'Calculate your Destiny and Soul Urge numbers.', 'icon' => '<i class="fa-solid fa-signature"></i>', 'url' => '/more-tools/name-numerology-calculator.php'],
+                        ['title' => 'Life Path Number Calculator', 'desc' => 'Discover your core destiny from your birth date.', 'icon' => '<i class="fa-solid fa-route"></i>', 'url' => '/more-tools/life-path-number-calculator/'],
+                        ['title' => 'Loshu Grid Calculator', 'desc' => 'Map out your numerological energy grid.', 'icon' => '<i class="fa-solid fa-table-cells"></i>', 'url' => '/more-tools/loshu-grid/'],
+                        ['title' => 'Name Numerology Calculator', 'desc' => 'Calculate your Destiny and Soul Urge numbers.', 'icon' => '<i class="fa-solid fa-signature"></i>', 'url' => '/more-tools/name-numerology-calculator/'],
                     ];
 
                     foreach ($tools as $tool) {
@@ -378,16 +378,16 @@
                 <button class="lang-popup-close" onclick="closeLangPopup()">&times;</button>
                 <h4>Select Language</h4>
                 <div class="lang-grid">
-                    <a href="/<?= ltrim($qs, '?') ?>">English</a>
-                    <a href="/ru/<?= ltrim($qs, '?') ?>">Русский</a>
-                    <a href="/de/<?= ltrim($qs, '?') ?>">Deutsch</a>
-                    <a href="/es/<?= ltrim($qs, '?') ?>">Español</a>
-                    <a href="/pt/<?= ltrim($qs, '?') ?>">Português</a>
-                    <a href="/it/<?= ltrim($qs, '?') ?>">Italiano</a>
-                    <a href="/iw/<?= ltrim($qs, '?') ?>">עברית</a>
-                    <a href="/pl/<?= ltrim($qs, '?') ?>">Polski</a>
-                    <a href="/zh/<?= ltrim($qs, '?') ?>">中文</a>
-                    <a href="/vi/<?= ltrim($qs, '?') ?>">Tiếng Việt</a>
+                    <a href="/<?= $qs ?>">English</a>
+                    <a href="/ru/<?= $qs ?>">Русский</a>
+                    <a href="/de/<?= $qs ?>">Deutsch</a>
+                    <a href="/es/<?= $qs ?>">Español</a>
+                    <a href="/pt/<?= $qs ?>">Português</a>
+                    <a href="/it/<?= $qs ?>">Italiano</a>
+                    <a href="/iw/<?= $qs ?>">עברית</a>
+                    <a href="/pl/<?= $qs ?>">Polski</a>
+                    <a href="/zh/<?= $qs ?>">中文</a>
+                    <a href="/vi/<?= $qs ?>">Tiếng Việt</a>
                 </div>
             </div>
         </div>

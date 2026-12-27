@@ -222,7 +222,7 @@
                     <svg class="chevron" width="24" height="24" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
                 </div>
                 <div class="faq-answer">
-                    Yes, this tool is a free Kua number calculator. Enter your birth year and gender to find your Kua number and lucky directions. For numerology, try our <a href="/more-tools/life-path-number-calculator.php">Life Path Number Calculator</a> or <a href="/more-tools/name-numerology-calculator.php">Name Numerology Calculator</a>.
+                    Yes, this tool is a free Kua number calculator. Enter your birth year and gender to find your Kua number and lucky directions. For numerology, try our <a href="/more-tools/life-path-number-calculator/">Life Path Number Calculator</a> or <a href="/more-tools/name-numerology-calculator/">Name Numerology Calculator</a>.
                 </div>
             </div>
             <div class="faq-item">
@@ -231,7 +231,7 @@
                     <svg class="chevron" width="24" height="24" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
                 </div>
                 <div class="faq-answer">
-                    Kua number is a Feng Shui concept, but many users also explore numerology and gematria for deeper personal insights. Try our <a href="/more-tools/simple-vastu-score-calculator.php">Simple Gematria Calculator</a> for number meanings.
+                    Kua number is a Feng Shui concept, but many users also explore numerology and gematria for deeper personal insights. Try our <a href="/more-tools/simple-vastu-score-calculator/">Simple Gematria Calculator</a> for number meanings.
                 </div>
             </div>
             <h2 class="faq-heading">Frequently Asked Questions</h2>
@@ -281,7 +281,7 @@
                     <svg class="chevron" width="24" height="24" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
                 </div>
                 <div class="faq-answer">
-                    No, they are from different numerology systems. The Kua number is from Feng Shui and is based on your birth year and gender. The Driver and Conductor numbers are from Lo Shu Grid numerology and are calculated from your full date of birth. You can find them using a <a href="/more-tools/loshu-grid.php">Lo Shu Grid Calculator</a>.
+                    No, they are from different numerology systems. The Kua number is from Feng Shui and is based on your birth year and gender. The Driver and Conductor numbers are from Lo Shu Grid numerology and are calculated from your full date of birth. You can find them using a <a href="/more-tools/loshu-grid/">Lo Shu Grid Calculator</a>.
                 </div>
             </div>
         </section>

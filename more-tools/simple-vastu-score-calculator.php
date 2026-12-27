@@ -5,15 +5,15 @@
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Simple Gematria Calculator | Free Online Gematria & Numerology Tool</title>
+    <title>Vastu Calculator Online - Free Vastu Shastra Score for House &amp; Flat</title>
 
-    <meta name="description" content="Free simple gematria calculator. Instantly calculate simple gematria values for any word, name, or phrase. Includes numerology and Bible gematria tools." >
-    <meta name="keywords" content="simple gematria calculator, free gematria calculator, gematria calculator online, gematria calculator, bible gematria, numerology calculator">
+    <meta name="description" content="Get a free Vastu Shastra compliance score for your house or flat based on room placements and directions with our online Vastu Calculator.">
+    <meta name="keywords" content="vastu calculator, online vastu calculator, vastu score calculator, vastu shastra calculator, vastu calculator for house, vastu calculator for flat">
 
     <meta property="og:title" content="Vastu Calculator Online - Free Vastu Shastra Score for House & Flat">
     <meta property="og:description" content="Get a free Vastu score for your house or flat with our online Vastu Calculator.">
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://gematriacalculators.org/more-tools/simple-vastu-score-calculator.php">
+    <meta property="og:url" content="https://gematriacalculators.org/more-tools/simple-vastu-score-calculator/">
     <meta property="og:image" content="https://gematriacalculators.org/assets/preview.jpg">
     
     <meta name="twitter:card" content="summary_large_image">
@@ -42,7 +42,7 @@
             {
                 "@type": "WebApplication",
                 "name": "Simple Vastu Score Calculator",
-                "url": "https://gematriacalculators.org/more-tools/simple-vastu-score-calculator.php",
+                "url": "https://gematriacalculators.org/more-tools/simple-vastu-score-calculator/",
                 "description": "A free online Vastu calculator to check the Vastu compliance score of a house or flat based on room placements.",
                 "applicationCategory": "Utilities",
                 "operatingSystem": "Any"
@@ -187,29 +187,11 @@
             <hr style="margin: 2.5rem 0;">
             <h2>Vastu Numerology Calculator</h2>
             <p>
-                Vastu and Numerology are often used together. A vastu numerology calculator might consider your Life Path Number to recommend personalized directions. For example, a house number vastu calculator analyzes the vibration of your home's address number. While this tool focuses on directions, you can find your Life Path number with our <a href="/more-tools/life-path-number-calculator.php">Life Path Number Calculator</a> to add another layer to your analysis.
+                Vastu and Numerology are often used together. A vastu numerology calculator might consider your Life Path Number to recommend personalized directions. For example, a house number vastu calculator analyzes the vibration of your home's address number. While this tool focuses on directions, you can find your Life Path number with our <a href="/more-tools/life-path-number-calculator/">Life Path Number Calculator</a> to add another layer to your analysis.
             </p>
         </section>
 
         <section class="faq">
-            <div class="faq-item">
-                <div class="faq-question">
-                    <span>Is there a simple gematria calculator for quick results?</span>
-                    <svg class="chevron" width="24" height="24" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
-                </div>
-                <div class="faq-answer">
-                    Yes, this page offers a free simple gematria calculator for instant results. For name numerology, try our <a href="/more-tools/name-numerology-calculator.php">Name Numerology Calculator</a>.
-                </div>
-            </div>
-            <div class="faq-item">
-                <div class="faq-question">
-                    <span>Can I use this for Bible gematria?</span>
-                    <svg class="chevron" width="24" height="24" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
-                </div>
-                <div class="faq-answer">
-                    Yes, you can enter any word or phrase to calculate its simple gematria value, including Bible terms and verses.
-                </div>
-            </div>
             <h2 class="faq-heading">Frequently Asked Questions</h2>
             <div class="faq-item">
                 <div class="faq-question">

@@ -12,7 +12,7 @@
     <meta property="og:title" content="Numerology Name Calculator - Free Destiny & Business Name Analysis">
     <meta property="og:description" content="Use our free Numerology Name Calculator to find your Destiny, Soul Urge, and Personality Numbers. Works for your full name and business name numerology.">
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://gematriacalculators.org/more-tools/name-numerology-calculator">
+    <meta property="og:url" content="https://gematriacalculators.org/more-tools/name-numerology-calculator/">
     <meta property="og:image" content="https://gematriacalculators.org/assets/preview.jpg">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Numerology Name Calculator - Free Destiny & Business Name Analysis">
@@ -98,7 +98,7 @@
     }
     </script>
 
-    <link rel="canonical" href="https://gematriacalculators.org/more-tools/name-numerology-calculator">
+    <link rel="canonical" href="https://gematriacalculators.org/more-tools/name-numerology-calculator/">
 
     <link rel="stylesheet" href="/styles/index.css">
     <link rel="stylesheet" href="/styles/name-numerology-calculator.css">
@@ -183,7 +183,7 @@
                     <svg class="chevron" width="24" height="24" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
                 </div>
                 <div class="faq-answer">
-                    Yes! This tool is a free gematria calculator for names. Enter any name to instantly see its gematria value and numerology meaning. For simple gematria, try our <a href="/more-tools/simple-vastu-score-calculator.php">Simple Gematria Calculator</a>.
+                    Yes! This tool is a free gematria calculator for names. Enter any name to instantly see its gematria value and numerology meaning. For English, Hebrew, and Simple Gematria, try our <a href="/">Gematria Calculator</a>.
                 </div>
             </div>
             <div class="faq-item">
@@ -202,7 +202,7 @@
                     <svg class="chevron" width="24" height="24" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
                 </div>
                 <div class="faq-answer">
-                    Your Life Path Number (calculated from your birth date using a <a href="/more-tools/life-path-number-calculator.php">Life Path Number Calculator</a>) reveals your life's purpose and lessons. Your Destiny Number (calculated from your full birth name) highlights your natural talents and how you express yourself to fulfill that purpose. Both are crucial for a complete numerology chart.
+                    Your Life Path Number (calculated from your birth date using a <a href="/more-tools/life-path-number-calculator/">Life Path Number Calculator</a>) reveals your life's purpose and lessons. Your Destiny Number (calculated from your full birth name) highlights your natural talents and how you express yourself to fulfill that purpose. Both are crucial for a complete numerology chart.
                 </div>
             </div>
 
@@ -242,7 +242,7 @@
                     <svg class="chevron" width="24" height="24" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
                 </div>
                 <div class="faq-answer">
-                    Name compatibility in numerology often involves comparing the core numbers (like Destiny and Soul Urge) of two people. While this calculator focuses on an individual's name, you can analyze two people's results to see where their energies align. For a fun and simple relationship game, you can also try our <a href="/more-tools/flame-calculator.php">FLAME Calculator</a>.
+                    Name compatibility in numerology often involves comparing the core numbers (like Destiny and Soul Urge) of two people. While this calculator focuses on an individual's name, you can analyze two people's results to see where their energies align. For a fun and simple relationship game, you can also try our <a href="/more-tools/flame-calculator/">FLAME Calculator</a>.
                 </div>
             </div>
         </section>

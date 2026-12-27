@@ -41,22 +41,22 @@ $menu_texts = $translations[$lang_code] ?? $translations['en'];
 // Define base paths for links
 $base_path = ($lang_code !== 'en') ? '/' . $lang_code : '';
 
-// Define menu items
+// Define menu items (only index.php exists in language subdirectories, so shared pages always link to canonical root trailing-slash URLs)
 $menu_items = [
-    ['key' => 'home', 'path' => $base_path ?: '/'],
-    ['key' => 'more_tools', 'path' => $base_path . '/more-tools'], // Base path for more-tools section
-    ['key' => 'blog', 'path' => $base_path . '/blogs/'], // Base path for blog section
-    ['key' => 'decode_gematria', 'path' => '/decode-gematria-value/'], // Always point to the root page
-    ['key' => 'about_us', 'path' => $base_path . '/about-us'],
-    ['key' => 'contact_us', 'path' => $base_path . '/contact-us'],
-    ['key' => 'donate', 'path' => $base_path . '/donate'],
+    ['key' => 'home', 'path' => $base_path ? $base_path . '/' : '/'],
+    ['key' => 'more_tools', 'path' => '/more-tools/'],
+    ['key' => 'blog', 'path' => '/blogs/'],
+    ['key' => 'decode_gematria', 'path' => '/decode-gematria-value/'],
+    ['key' => 'about_us', 'path' => '/about-us/'],
+    ['key' => 'contact_us', 'path' => '/contact-us/'],
+    ['key' => 'donate', 'path' => '/donate/'],
     [
         'key' => 'legal',
         'sub_items' => [
-            ['key' => 'terms', 'path' => $base_path . '/terms-conditions'],
-            ['key' => 'privacy', 'path' => $base_path . '/privacy-policy'],
-            ['key' => 'disclaimer', 'path' => $base_path . '/disclaimer'],
-            ['key' => 'gdpr', 'path' => $base_path . '/gdpr'],
+            ['key' => 'terms', 'path' => '/terms-conditions/'],
+            ['key' => 'privacy', 'path' => '/privacy-policy/'],
+            ['key' => 'disclaimer', 'path' => '/disclaimer/'],
+            ['key' => 'gdpr', 'path' => '/gdpr/'],
         ]
     ],
 ];

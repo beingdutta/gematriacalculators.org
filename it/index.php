@@ -105,17 +105,17 @@
     <?php
       $qs = !empty($inputRaw) ? '?input=' . rawurlencode($inputRaw) : '';
     ?>
-    <link rel="alternate" hreflang="en" href="<?= $BASE_URL . ltrim($qs, '?') ?>">
-    <link rel="alternate" hreflang="ru" href="<?= $BASE_URL . 'ru/' . ltrim($qs, '?') ?>">
-    <link rel="alternate" hreflang="de" href="<?= $BASE_URL . 'de/' . ltrim($qs, '?') ?>">
-    <link rel="alternate" hreflang="es" href="<?= $BASE_URL . 'es/' . ltrim($qs, '?') ?>">
-    <link rel="alternate" hreflang="pt" href="<?= $BASE_URL . 'pt/' . ltrim($qs, '?') ?>">
-    <link rel="alternate" hreflang="it" href="<?= $BASE_URL . 'it/' . ltrim($qs, '?') ?>">
-    <link rel="alternate" hreflang="iw" href="<?= $BASE_URL . 'iw/' . ltrim($qs, '?') ?>">
-    <link rel="alternate" hreflang="pl" href="<?= $BASE_URL . 'pl/' . ltrim($qs, '?') ?>">
-    <link rel="alternate" hreflang="zh" href="<?= $BASE_URL . 'zh/' . ltrim($qs, '?') ?>">
-    <link rel="alternate" hreflang="vi" href="<?= $BASE_URL . 'vi/' . ltrim($qs, '?') ?>">
-    <link rel="alternate" hreflang="x-default" href="<?= $BASE_URL . ltrim($qs, '?') ?>">
+    <link rel="alternate" hreflang="en" href="<?= $BASE_URL . $qs ?>">
+    <link rel="alternate" hreflang="ru" href="<?= $BASE_URL . 'ru/' . $qs ?>">
+    <link rel="alternate" hreflang="de" href="<?= $BASE_URL . 'de/' . $qs ?>">
+    <link rel="alternate" hreflang="es" href="<?= $BASE_URL . 'es/' . $qs ?>">
+    <link rel="alternate" hreflang="pt" href="<?= $BASE_URL . 'pt/' . $qs ?>">
+    <link rel="alternate" hreflang="it" href="<?= $BASE_URL . 'it/' . $qs ?>">
+    <link rel="alternate" hreflang="iw" href="<?= $BASE_URL . 'iw/' . $qs ?>">
+    <link rel="alternate" hreflang="pl" href="<?= $BASE_URL . 'pl/' . $qs ?>">
+    <link rel="alternate" hreflang="zh" href="<?= $BASE_URL . 'zh/' . $qs ?>">
+    <link rel="alternate" hreflang="vi" href="<?= $BASE_URL . 'vi/' . $qs ?>">
+    <link rel="alternate" hreflang="x-default" href="<?= $BASE_URL . $qs ?>">
 
     <!-- JSON-LD: WebApplication schema for a calculator -->
     <script type="application/ld+json">
@@ -316,16 +316,16 @@
                 <button class="lang-popup-close" onclick="closeLangPopup()">&times;</button>
                 <h4>Seleziona Lingua</h4>
                 <div class="lang-grid">
-                    <a href="/<?= ltrim($qs, '?') ?>">English</a>
-                    <a href="/ru/<?= ltrim($qs, '?') ?>">Русский</a>
-                    <a href="/de/<?= ltrim($qs, '?') ?>">Deutsch</a>
-                    <a href="/es/<?= ltrim($qs, '?') ?>">Español</a>
-                    <a href="/pt/<?= ltrim($qs, '?') ?>">Português</a>
-                    <a href="/it/<?= ltrim($qs, '?') ?>">Italiano</a>
-                    <a href="/iw/<?= ltrim($qs, '?') ?>">עברית</a>
-                    <a href="/pl/<?= ltrim($qs, '?') ?>">Polski</a>
-                    <a href="/zh/<?= ltrim($qs, '?') ?>">中文</a>
-                    <a href="/vi/<?= ltrim($qs, '?') ?>">Tiếng Việt</a>
+                    <a href="/<?= $qs ?>">English</a>
+                    <a href="/ru/<?= $qs ?>">Русский</a>
+                    <a href="/de/<?= $qs ?>">Deutsch</a>
+                    <a href="/es/<?= $qs ?>">Español</a>
+                    <a href="/pt/<?= $qs ?>">Português</a>
+                    <a href="/it/<?= $qs ?>">Italiano</a>
+                    <a href="/iw/<?= $qs ?>">עברית</a>
+                    <a href="/pl/<?= $qs ?>">Polski</a>
+                    <a href="/zh/<?= $qs ?>">中文</a>
+                    <a href="/vi/<?= $qs ?>">Tiếng Việt</a>
                 </div>
             </div>
         </div>

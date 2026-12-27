@@ -1,65 +1,66 @@
+# --- SECURITY: Block sensitive files and directories ---
+<FilesMatch "\.(log|sql|bak|env|ini)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
 <IfModule mod_rewrite.c>
     RewriteEngine On
 
-    # Redirect old .php URL to canonical trailing slash version for Angel Number Decoder
-    RewriteRule ^more-tools/angel-number-decoder\.php$ /more-tools/angel-number-decoder/ [R=301,L]
-    RewriteRule ^more-tools/simple-vastu-score-calculator\.php$ /more-tools/simple-vastu-score-calculator/ [R=301,L]
-    
+    # Block direct HTTP access to DB config directory and .claude
+    RewriteRule ^(DB|\.claude)(/|$) - [F,L,NC]
+
     # --- CANONICAL REDIRECTS ---
-    
-    # 1. Redirect www to non-www
+
+    # 1. Redirect www and/or HTTP to canonical https:// non-www in a single hop
     RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
     RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
-    
-    # 2. Redirect HTTP to HTTPS
+
     RewriteCond %{HTTPS} off
     RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
-    
-    # --- CLEAN URLS ---
-    
-    # 3. Remove index.php from the URL
-    RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\ /index\.php\ HTTP/
-    RewriteRule ^index\.php$ / [R=301,L]
-    RewriteCond %{THE_REQUEST} /index\.php [NC]
-    RewriteRule ^(.*?)index\.php$ /$1 [R=301,L,QSA]
-    
-    # 4. Remove .php extension from filename (if not index.php)
-    RewriteCond %{THE_REQUEST} \s/+(.+?)\.php[\s?] [NC]
-    RewriteRule ^ /%1 [R=301,L]
-    
-    # 5. Remove .html extension from filename (and redirect index.html to root)
-    RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\ /index\.html\ HTTP/
-    RewriteRule ^index\.html$ / [R=301,L]
-    RewriteCond %{THE_REQUEST} \s/+(.+?)\.html[\s?] [NC]
-    RewriteRule ^ /%1 [R=301,L]
-    
-    # 6. Add a trailing slash to directories (but not to files that will be rewritten)
-    RewriteCond %{REQUEST_FILENAME} !-f
-    RewriteCond %{REQUEST_FILENAME} !-d
-    RewriteCond %{REQUEST_FILENAME}.php !-f
-    RewriteCond %{REQUEST_FILENAME}.html !-f
+
+    # --- CLEAN TRAILING-SLASH URLS (skip POST so AJAX/form endpoints keep working) ---
+
+    # 2. Remove index.php / index.html from URL
+    RewriteCond %{REQUEST_METHOD} !POST
+    RewriteCond %{THE_REQUEST} \s/+(.*?)index\.(php|html)[\s?] [NC]
+    RewriteRule ^(.*?)index\.(php|html)$ /%1 [R=301,L]
+
+    # 3. Redirect legacy /tool-pages/* and /articles/* if ever requested
+    RewriteRule ^tool-pages/(.+?)/?$ /more-tools/$1/ [R=301,L]
+
+    # 4. Redirect .php and .html URLs to clean trailing-slash URLs (skip POST)
+    RewriteCond %{REQUEST_METHOD} !POST
+    RewriteCond %{THE_REQUEST} \s/+(.+?)\.(php|html)[\s?] [NC]
+    RewriteRule ^ /%1/ [R=301,L]
+
+    # 5. Enforce trailing slash on clean URLs (matching a .php file, .html file, or directory)
+    RewriteCond %{REQUEST_METHOD} !POST
     RewriteCond %{REQUEST_URI} !/$
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME}.php -f [OR]
+    RewriteCond %{REQUEST_FILENAME}.html -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
     RewriteRule ^(.*)$ /$1/ [R=301,L]
-    
+
     # --- INTERNAL REWRITES (silent) ---
-    
-    # Explicitly serve more-tools.php for the /more-tools/ URL to resolve directory conflict
+
+    # Explicitly serve more-tools.php for /more-tools/ to resolve directory conflict
     RewriteRule ^more-tools/?$ /more-tools.php [L]
-    
-    # NOTE: previously the site rewrote /more-tools/<tool> to /tool-pages/<tool>.
-    # That caused requests like /more-tools/loshu-grid to be routed to
-    # /tool-pages/loshu-grid which does not have a corresponding PHP file
-    # on disk, producing a 500 error in some local setups. The rule below
-    # was removed (commented out) so clean URLs under /more-tools/ will
-    # fall through to the general "clean URL -> .php" rewrite which will
-    # correctly map /more-tools/loshu-grid -> /more-tools/loshu-grid.php
-    #RewriteRule ^more-tools/(.+)$ /tool-pages/$1 [L]
-    
-    # 7. Internally rewrite clean URL (with or without trailing slash) to its .php or .html file
+
+    # Internally rewrite clean URL (with optional trailing slash) to its .php or .html file
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteCond %{REQUEST_FILENAME}.php -f
-    RewriteRule ^(.*?)/?$ $1.php [L]
+    RewriteRule ^(.+?)/?$ $1.php [L]
+
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
     RewriteCond %{REQUEST_FILENAME}.html -f
-    RewriteRule ^(.*?)/?$ $1.html [L]
+    RewriteRule ^(.+?)/?$ $1.html [L]
 </IfModule>

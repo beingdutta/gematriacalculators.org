@@ -223,16 +223,16 @@
                 <button class="lang-popup-close" onclick="closeLangPopup()">&times;</button>
                 <h4>Sprache wählen</h4>
                 <div class="lang-grid">
-                    <a href="<?= $BASE_URL . ltrim($qs, '?') ?>">English</a>
-                    <a href="<?= $BASE_URL . 'ru/' . ltrim($qs, '?') ?>">Русский</a>
-                    <a href="<?= $BASE_URL . 'de/' . ltrim($qs, '?') ?>">Deutsch</a>
-                    <a href="<?= $BASE_URL . 'es/' . ltrim($qs, '?') ?>">Español</a>
-                    <a href="<?= $BASE_URL . 'pt/' . ltrim($qs, '?') ?>">Português</a>
-                    <a href="<?= $BASE_URL . 'it/' . ltrim($qs, '?') ?>">Italiano</a>
-                    <a href="<?= $BASE_URL . 'iw/' . ltrim($qs, '?') ?>">עברית</a>
-                    <a href="<?= $BASE_URL . 'pl/' . ltrim($qs, '?') ?>">Polski</a>
-                    <a href="<?= $BASE_URL . 'zh/' . ltrim($qs, '?') ?>">中文</a>
-                    <a href="<?= $BASE_URL . 'vi/' . ltrim($qs, '?') ?>">Tiếng Việt</a>
+                    <a href="<?= $BASE_URL . $qs ?>">English</a>
+                    <a href="<?= $BASE_URL . 'ru/' . $qs ?>">Русский</a>
+                    <a href="<?= $BASE_URL . 'de/' . $qs ?>">Deutsch</a>
+                    <a href="<?= $BASE_URL . 'es/' . $qs ?>">Español</a>
+                    <a href="<?= $BASE_URL . 'pt/' . $qs ?>">Português</a>
+                    <a href="<?= $BASE_URL . 'it/' . $qs ?>">Italiano</a>
+                    <a href="<?= $BASE_URL . 'iw/' . $qs ?>">עברית</a>
+                    <a href="<?= $BASE_URL . 'pl/' . $qs ?>">Polski</a>
+                    <a href="<?= $BASE_URL . 'zh/' . $qs ?>">中文</a>
+                    <a href="<?= $BASE_URL . 'vi/' . $qs ?>">Tiếng Việt</a>
                 </div>
             </div>
         </div>

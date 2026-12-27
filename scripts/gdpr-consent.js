@@ -5,17 +5,39 @@
     var YANDEX_ID   = '105402705';
     var ADSENSE_ID  = 'ca-pub-4198904821948931';
 
-    // ── Script loaders ──────────────────────────────────────────────────────
-    function loadGA() {
+    // ── Load GA4 unconditionally with Google Consent Mode v2 ─────────────────
+    // Ad storage/personalization stay denied until the user clicks "Accept All",
+    // while GA4 analytics measurement runs on every pageview so no traffic is lost.
+    function initGA() {
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        window.gtag = gtag;
+
+        gtag('consent', 'default', {
+            ad_storage: 'denied',
+            ad_user_data: 'denied',
+            ad_personalization: 'denied',
+            analytics_storage: 'granted'
+        });
+
         var s = document.createElement('script');
         s.async = true;
         s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
         document.head.appendChild(s);
-        window.dataLayer = window.dataLayer || [];
-        function gtag() { dataLayer.push(arguments); }
-        window.gtag = gtag;
+
         gtag('js', new Date());
         gtag('config', GA_ID);
+    }
+
+    function grantAdConsent() {
+        if (typeof window.gtag === 'function') {
+            window.gtag('consent', 'update', {
+                ad_storage: 'granted',
+                ad_user_data: 'granted',
+                ad_personalization: 'granted',
+                analytics_storage: 'granted'
+            });
+        }
     }
 
     function loadClarity() {
@@ -51,19 +73,22 @@
         document.head.appendChild(s);
     }
 
-    function loadAllTracking() {
-        loadGA();
+    function loadConsentGatedScripts() {
+        grantAdConsent();
         loadClarity();
         loadYandex();
         loadAdSense();
     }
 
-    // ── Check prior consent ──────────────────────────────────────────────────
+    // Always initialize GA4 immediately on every page view
+    initGA();
+
+    // ── Check prior consent for ads & extra trackers ─────────────────────────
     var consent;
     try { consent = localStorage.getItem(CONSENT_KEY); } catch (e) { consent = null; }
 
     if (consent === 'accepted') {
-        loadAllTracking();
+        loadConsentGatedScripts();
         return;
     }
 
@@ -104,9 +129,8 @@
         banner.setAttribute('aria-label', 'Cookie consent');
         banner.innerHTML =
             '<div id="gdpr-banner-text">' +
-            'We use cookies for analytics and advertising to keep this site free. ' +
-            'By clicking <strong>Accept All</strong> you consent to Google Analytics, ' +
-            'Google AdSense, Microsoft Clarity, and Yandex Metrica. ' +
+            'We use Google Analytics to measure site traffic, and optional cookies for advertising and session insights. ' +
+            'By clicking <strong>Accept All</strong> you consent to Google AdSense, Microsoft Clarity, and Yandex Metrica. ' +
             'See our <a href="/privacy-policy/">Privacy Policy</a>.' +
             '</div>' +
             '<div id="gdpr-banner-btns">' +
@@ -118,7 +142,7 @@
         document.getElementById('gdpr-accept').addEventListener('click', function () {
             try { localStorage.setItem(CONSENT_KEY, 'accepted'); } catch (e) {}
             banner.remove();
-            loadAllTracking();
+            loadConsentGatedScripts();
         });
 
         document.getElementById('gdpr-decline').addEventListener('click', function () {

@@ -201,7 +201,7 @@
             <svg class="chevron" width="24" height="24" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
           </div>
           <div class="faq-answer">
-            Yes, this tool is a free Lo Shu Grid calculator. Enter your birth date to generate your numerology grid. For more numerology tools, try our <a href="/more-tools/life-path-number-calculator.php">Life Path Number Calculator</a> or <a href="/more-tools/name-numerology-calculator.php">Name Numerology Calculator</a>.
+            Yes, this tool is a free Lo Shu Grid calculator. Enter your birth date to generate your numerology grid. For more numerology tools, try our <a href="/more-tools/life-path-number-calculator/">Life Path Number Calculator</a> or <a href="/more-tools/name-numerology-calculator/">Name Numerology Calculator</a>.
           </div>
         </div>
         <div class="faq-item">
@@ -210,7 +210,7 @@
             <svg class="chevron" width="24" height="24" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
           </div>
           <div class="faq-answer">
-            The Lo Shu Grid is a numerology tool from Chinese tradition. For Western numerology and gematria, try our <a href="/more-tools/simple-vastu-score-calculator.php">Simple Gematria Calculator</a> and <a href="/more-tools/name-numerology-calculator.php">Name Numerology Calculator</a>.
+            The Lo Shu Grid is a numerology tool from Chinese tradition. For Western numerology and gematria, try our <a href="/more-tools/simple-vastu-score-calculator/">Simple Gematria Calculator</a> and <a href="/more-tools/name-numerology-calculator/">Name Numerology Calculator</a>.
           </div>
         </div>
       </section>

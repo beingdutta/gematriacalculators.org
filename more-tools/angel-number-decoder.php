@@ -191,7 +191,7 @@
                     <svg class="chevron" width="24" height="24" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
                 </div>
                 <div class="faq-answer">
-                    Angel numbers are a part of numerology, and their meanings can be explored further using gematria and numerology calculators. Try our <a href="/more-tools/name-numerology-calculator.php">Name Numerology Calculator</a> or <a href="/more-tools/simple-vastu-score-calculator.php">Simple Gematria Calculator</a> for deeper insights.
+                    Angel numbers are a part of numerology, and their meanings can be explored further using gematria and numerology calculators. Try our <a href="/more-tools/name-numerology-calculator/">Name Numerology Calculator</a> or <a href="/more-tools/simple-vastu-score-calculator/">Simple Gematria Calculator</a> for deeper insights.
                 </div>
             </div>
             <h2 class="faq-heading">Frequently Asked Questions</h2>

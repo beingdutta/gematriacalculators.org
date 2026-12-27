@@ -60,17 +60,17 @@
 
     <!-- Hreflang links -->
     <?php $qs = !empty($inputRaw) ? '?input=' . rawurlencode($inputRaw) : ''; ?>
-    <link rel="alternate" hreflang="en" href="<?= $BASE_URL . ltrim($qs, '?') ?>">
-    <link rel="alternate" hreflang="ru" href="<?= $BASE_URL . 'ru/' . ltrim($qs, '?') ?>">
-    <link rel="alternate" hreflang="de" href="<?= $BASE_URL . 'de/' . ltrim($qs, '?') ?>">
-    <link rel="alternate" hreflang="es" href="<?= $BASE_URL . 'es/' . ltrim($qs, '?') ?>">
-    <link rel="alternate" hreflang="pt" href="<?= $BASE_URL . 'pt/' . ltrim($qs, '?') ?>">
-    <link rel="alternate" hreflang="it" href="<?= $BASE_URL . 'it/' . ltrim($qs, '?') ?>">
-    <link rel="alternate" hreflang="iw" href="<?= $BASE_URL . 'iw/' . ltrim($qs, '?') ?>">
-    <link rel="alternate" hreflang="pl" href="<?= $BASE_URL . 'pl/' . ltrim($qs, '?') ?>">
-    <link rel="alternate" hreflang="zh" href="<?= $BASE_URL . 'zh/' . ltrim($qs, '?') ?>">
-    <link rel="alternate" hreflang="vi" href="<?= $BASE_URL . 'vi/' . ltrim($qs, '?') ?>">
-    <link rel="alternate" hreflang="x-default" href="<?= $BASE_URL . ltrim($qs, '?') ?>">
+    <link rel="alternate" hreflang="en" href="<?= $BASE_URL . $qs ?>">
+    <link rel="alternate" hreflang="ru" href="<?= $BASE_URL . 'ru/' . $qs ?>">
+    <link rel="alternate" hreflang="de" href="<?= $BASE_URL . 'de/' . $qs ?>">
+    <link rel="alternate" hreflang="es" href="<?= $BASE_URL . 'es/' . $qs ?>">
+    <link rel="alternate" hreflang="pt" href="<?= $BASE_URL . 'pt/' . $qs ?>">
+    <link rel="alternate" hreflang="it" href="<?= $BASE_URL . 'it/' . $qs ?>">
+    <link rel="alternate" hreflang="iw" href="<?= $BASE_URL . 'iw/' . $qs ?>">
+    <link rel="alternate" hreflang="pl" href="<?= $BASE_URL . 'pl/' . $qs ?>">
+    <link rel="alternate" hreflang="zh" href="<?= $BASE_URL . 'zh/' . $qs ?>">
+    <link rel="alternate" hreflang="vi" href="<?= $BASE_URL . 'vi/' . $qs ?>">
+    <link rel="alternate" hreflang="x-default" href="<?= $BASE_URL . $qs ?>">
 
     <meta name="keywords" content="数字占卜计算器, 希伯来文数字占卜, 英文数字占卜, 简单数字占卜">
     <meta property="og:title" content="<?= htmlspecialchars($ogTitle, ENT_QUOTES, 'UTF-8'); ?>">
@@ -252,16 +252,16 @@
                 <button class="lang-popup-close" onclick="closeLangPopup()">&times;</button>
                 <h4>选择语言</h4>
                 <div class="lang-grid">
-                    <a href="<?= $BASE_URL . ltrim($qs, '?') ?>">English</a>
-                    <a href="<?= $BASE_URL . 'ru/' . ltrim($qs, '?') ?>">Русский</a>
-                    <a href="<?= $BASE_URL . 'de/' . ltrim($qs, '?') ?>">Deutsch</a>
-                    <a href="<?= $BASE_URL . 'es/' . ltrim($qs, '?') ?>">Español</a>
-                    <a href="<?= $BASE_URL . 'pt/' . ltrim($qs, '?') ?>">Português</a>
-                    <a href="<?= $BASE_URL . 'it/' . ltrim($qs, '?') ?>">Italiano</a>
-                    <a href="<?= $BASE_URL . 'iw/' . ltrim($qs, '?') ?>">עברית</a>
-                    <a href="<?= $BASE_URL . 'pl/' . ltrim($qs, '?') ?>">Polski</a>
-                    <a href="<?= $BASE_URL . 'zh/' . ltrim($qs, '?') ?>">中文</a>
-                    <a href="<?= $BASE_URL . 'vi/' . ltrim($qs, '?') ?>">Tiếng Việt</a>
+                    <a href="<?= $BASE_URL . $qs ?>">English</a>
+                    <a href="<?= $BASE_URL . 'ru/' . $qs ?>">Русский</a>
+                    <a href="<?= $BASE_URL . 'de/' . $qs ?>">Deutsch</a>
+                    <a href="<?= $BASE_URL . 'es/' . $qs ?>">Español</a>
+                    <a href="<?= $BASE_URL . 'pt/' . $qs ?>">Português</a>
+                    <a href="<?= $BASE_URL . 'it/' . $qs ?>">Italiano</a>
+                    <a href="<?= $BASE_URL . 'iw/' . $qs ?>">עברית</a>
+                    <a href="<?= $BASE_URL . 'pl/' . $qs ?>">Polski</a>
+                    <a href="<?= $BASE_URL . 'zh/' . $qs ?>">中文</a>
+                    <a href="<?= $BASE_URL . 'vi/' . $qs ?>">Tiếng Việt</a>
                 </div>
             </div>
         </div>

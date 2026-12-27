@@ -62,17 +62,17 @@
 
     <!-- Hreflang links -->
     <?php $qs = !empty($inputRaw) ? '?input=' . rawurlencode($inputRaw) : ''; ?>
-    <link rel="alternate" hreflang="en" href="<?= $BASE_URL . ltrim($qs, '?') ?>">
-    <link rel="alternate" hreflang="ru" href="<?= $BASE_URL . 'ru/' . ltrim($qs, '?') ?>">
-    <link rel="alternate" hreflang="de" href="<?= $BASE_URL . 'de/' . ltrim($qs, '?') ?>">
-    <link rel="alternate" hreflang="es" href="<?= $BASE_URL . 'es/' . ltrim($qs, '?') ?>">
-    <link rel="alternate" hreflang="pt" href="<?= $BASE_URL . 'pt/' . ltrim($qs, '?') ?>">
-    <link rel="alternate" hreflang="it" href="<?= $BASE_URL . 'it/' . ltrim($qs, '?') ?>">
-    <link rel="alternate" hreflang="iw" href="<?= $BASE_URL . 'iw/' . ltrim($qs, '?') ?>">
-    <link rel="alternate" hreflang="pl" href="<?= $BASE_URL . 'pl/' . ltrim($qs, '?') ?>">
-    <link rel="alternate" hreflang="zh" href="<?= $BASE_URL . 'zh/' . ltrim($qs, '?') ?>">
-    <link rel="alternate" hreflang="vi" href="<?= $BASE_URL . 'vi/' . ltrim($qs, '?') ?>">
-    <link rel="alternate" hreflang="x-default" href="<?= $BASE_URL . ltrim($qs, '?') ?>">
+    <link rel="alternate" hreflang="en" href="<?= $BASE_URL . $qs ?>">
+    <link rel="alternate" hreflang="ru" href="<?= $BASE_URL . 'ru/' . $qs ?>">
+    <link rel="alternate" hreflang="de" href="<?= $BASE_URL . 'de/' . $qs ?>">
+    <link rel="alternate" hreflang="es" href="<?= $BASE_URL . 'es/' . $qs ?>">
+    <link rel="alternate" hreflang="pt" href="<?= $BASE_URL . 'pt/' . $qs ?>">
+    <link rel="alternate" hreflang="it" href="<?= $BASE_URL . 'it/' . $qs ?>">
+    <link rel="alternate" hreflang="iw" href="<?= $BASE_URL . 'iw/' . $qs ?>">
+    <link rel="alternate" hreflang="pl" href="<?= $BASE_URL . 'pl/' . $qs ?>">
+    <link rel="alternate" hreflang="zh" href="<?= $BASE_URL . 'zh/' . $qs ?>">
+    <link rel="alternate" hreflang="vi" href="<?= $BASE_URL . 'vi/' . $qs ?>">
+    <link rel="alternate" hreflang="x-default" href="<?= $BASE_URL . $qs ?>">
 
     <meta name="keywords" content="מחשבון גימטריה, גימטריה עברית, גימטריה אנגלית, גימטריה פשוטה">
     <meta property="og:title" content="<?= htmlspecialchars($ogTitle, ENT_QUOTES, 'UTF-8'); ?>">

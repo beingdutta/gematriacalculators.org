@@ -10,7 +10,7 @@
     <meta property="og:title" content="Life Path Number Calculator - Find Your Life Path Number">
     <meta property="og:description" content="What is my life path number? Use our free Life Path Number Calculator to find your number and learn the meaning of numbers 1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 22, and 33.">
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://gematriacalculators.org/more-tools/life-path-number-calculator">
+    <meta property="og:url" content="https://gematriacalculators.org/more-tools/life-path-number-calculator/">
     <meta property="og:image" content="https://gematriacalculators.org/assets/preview.jpg">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Life Path Number Calculator - Find Your Life Path Number">
@@ -70,7 +70,7 @@
 
     <?php require_once $_SERVER['DOCUMENT_ROOT'] . '/navigation/head-tracking.php'; ?>
 
-    <link rel="canonical" href="https://gematriacalculators.org/more-tools/life-path-number-calculator">
+    <link rel="canonical" href="https://gematriacalculators.org/more-tools/life-path-number-calculator/">
 
     <link rel="stylesheet" href="/styles/index.css">
     <link rel="stylesheet" href="/styles/life-path-number.css">
@@ -224,7 +224,7 @@
                     <svg class="chevron" width="24" height="24" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
                 </div>
                 <div class="faq-answer">
-                    Yes, this tool is a free life path number calculator. Enter your birth date to instantly find your life path number and its meaning. For name numerology, try our <a href="/more-tools/name-numerology-calculator.php">Name Numerology Calculator</a>.
+                    Yes, this tool is a free life path number calculator. Enter your birth date to instantly find your life path number and its meaning. For name numerology, try our <a href="/more-tools/name-numerology-calculator/">Name Numerology Calculator</a>.
                 </div>
             </div>
             <div class="faq-item">
@@ -233,7 +233,7 @@
                     <svg class="chevron" width="24" height="24" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
                 </div>
                 <div class="faq-answer">
-                    The life path number is a core concept in numerology, calculated from your birth date. For deeper analysis, explore your name's numbers with our <a href="/more-tools/name-numerology-calculator.php">Name Numerology Calculator</a> or check simple gematria values with our <a href="/more-tools/simple-vastu-score-calculator.php">Simple Gematria Calculator</a>.
+                    The life path number is a core concept in numerology, calculated from your birth date. For deeper analysis, explore your name's numbers with our <a href="/more-tools/name-numerology-calculator/">Name Numerology Calculator</a> or check simple gematria values with our <a href="/more-tools/simple-vastu-score-calculator/">Simple Gematria Calculator</a>.
                 </div>
             </div>
             <h2 class="faq-heading">Frequently Asked Questions</h2>
@@ -263,7 +263,7 @@
                     <svg class="chevron" width="24" height="24" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
                 </div>
                 <div class="faq-answer">
-                    The Life Path Number and Destiny Number (or Expression Number) are two different core numbers in your numerology chart. The Life Path Number is derived from your birth date and reveals your life's purpose. The Destiny Number, which you can find with a <a href="/more-tools/name-numerology-calculator.php">Name Numerology Calculator</a>, is derived from the letters in your full birth name and describes your talents and how you express yourself in the world.
+                    The Life Path Number and Destiny Number (or Expression Number) are two different core numbers in your numerology chart. The Life Path Number is derived from your birth date and reveals your life's purpose. The Destiny Number, which you can find with a <a href="/more-tools/name-numerology-calculator/">Name Numerology Calculator</a>, is derived from the letters in your full birth name and describes your talents and how you express yourself in the world.
                 </div>
             </div>
         </section>

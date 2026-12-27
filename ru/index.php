@@ -44,7 +44,7 @@
     <?php
       $base = 'https://gematriacalculators.org';
       $qs = !empty($_SERVER['QUERY_STRING']) ? '?' . $_SERVER['QUERY_STRING'] : '';
-      $path = 'index.php' . $qs;
+      $path = $qs;
     ?>
     <meta name="keywords" content="лучший калькулятор гематрии, бесплатный калькулятор гематрии, калькулятор гематрии онлайн, калькулятор имен гематрии, библейская гематрия, декодер гематрии, гематрия онлайн, еврейская гематрия, английская гематрия, нумерология"> <!-- Language alternates -->
     <link rel="alternate" hreflang="en" href="<?= $base ?>/<?= $path ?>">
@@ -69,7 +69,6 @@
     <meta property="og:locale:alternate" content="pl_PL" />
     <meta property="og:locale:alternate" content="pt_BR" />
     <meta property="og:locale:alternate" content="zh_CN" />
-    <link rel="alternate" hreflang="x-default" href="<?= $base ?>/<?= $path ?>">
 
     <link rel="canonical" href="<?= $base ?>/ru/<?= $path ?>">
 
@@ -239,16 +238,16 @@
               <button class="lang-popup-close" onclick="closeLangPopup()">&times;</button>
               <h4>Выберите язык</h4>
               <div class="lang-grid">
-                  <a href="/<?= ltrim($qs, '?') ?>">English</a>
-                  <a href="/ru/<?= ltrim($qs, '?') ?>">Русский</a>
-                  <a href="/de/<?= ltrim($qs, '?') ?>">Deutsch</a>
-                  <a href="/es/<?= ltrim($qs, '?') ?>">Español</a>
-                  <a href="/pt/<?= ltrim($qs, '?') ?>">Português</a>
-                  <a href="/it/<?= ltrim($qs, '?') ?>">Italiano</a>
-                  <a href="/iw/<?= ltrim($qs, '?') ?>">עברית</a>
-                  <a href="/pl/<?= ltrim($qs, '?') ?>">Polski</a>
-                  <a href="/zh/<?= ltrim($qs, '?') ?>">中文</a>
-                  <a href="/vi/<?= ltrim($qs, '?') ?>">Tiếng Việt</a>
+                  <a href="/<?= $qs ?>">English</a>
+                  <a href="/ru/<?= $qs ?>">Русский</a>
+                  <a href="/de/<?= $qs ?>">Deutsch</a>
+                  <a href="/es/<?= $qs ?>">Español</a>
+                  <a href="/pt/<?= $qs ?>">Português</a>
+                  <a href="/it/<?= $qs ?>">Italiano</a>
+                  <a href="/iw/<?= $qs ?>">עברית</a>
+                  <a href="/pl/<?= $qs ?>">Polski</a>
+                  <a href="/zh/<?= $qs ?>">中文</a>
+                  <a href="/vi/<?= $qs ?>">Tiếng Việt</a>
               </div>
           </div>
       </div>
