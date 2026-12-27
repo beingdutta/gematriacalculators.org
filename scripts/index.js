@@ -126,6 +126,9 @@ function calculate() {
           document.getElementById('more-tools-original').style.display = 'none';
           document.getElementById('more-tools-result').style.display = 'block';
 
+          // Show localized donation appeal after GDPR banner is dismissed
+          scheduleDonatePrompt(resultDiv);
+
           globalFdbk.textContent  = '✓ Results calculated successfully!';
           globalFdbk.style.display = 'block';
           setTimeout(() => globalFdbk.style.display = 'none', 3000); // Shorter display for success
@@ -502,3 +505,169 @@ document.addEventListener('DOMContentLoaded', () => {
     setInterval(initializeTicker, 300000);
 });
 
+
+
+/* ── Post-Calculation Donation Prompt (all language homepages) ── */
+(function () {
+  var DISMISS_KEY = 'donate_prompt_dismissed_until';
+  var observer = null;
+
+  var COPY = {
+    en: {
+      title: 'Help Keep Us Running',
+      body: 'Many visitors asked how they can support our work. We are running short of funds to keep up with the server costs — we truly need your help, and if no help is received, we will be shutting down soon. Even a small contribution helps keep this free tool alive.',
+      cta: 'Donate via PayPal',
+      dismiss: 'Maybe later'
+    },
+    de: {
+      title: 'Hilf uns, online zu bleiben',
+      body: 'Viele Besucher haben gefragt, wie sie unsere Arbeit unterstützen können. Uns gehen die Mittel für die Serverkosten aus — wir brauchen dringend deine Hilfe, sonst müssen wir die Seite bald abschalten. Schon ein kleiner Beitrag hilft, dieses kostenlose Tool zu erhalten.',
+      cta: 'Über PayPal spenden',
+      dismiss: 'Vielleicht später'
+    },
+    es: {
+      title: 'Ayúdanos a seguir en línea',
+      body: 'Muchos visitantes nos preguntaron cómo apoyar nuestro trabajo. Nos estamos quedando sin fondos para cubrir los costos del servidor — necesitamos tu ayuda urgentemente o tendremos que cerrar pronto. Incluso una pequeña contribución mantiene viva esta herramienta gratuita.',
+      cta: 'Donar con PayPal',
+      dismiss: 'Quizás más tarde'
+    },
+    it: {
+      title: 'Aiutaci a restare online',
+      body: 'Molti visitatori ci hanno chiesto come sostenere il nostro lavoro. Stiamo finendo i fondi per i costi del server — abbiamo davvero bisogno del tuo aiuto, altrimenti dovremo chiudere presto. Anche un piccolo contributo aiuta a mantenere gratuito questo strumento.',
+      cta: 'Dona con PayPal',
+      dismiss: 'Forse più tardi'
+    },
+    iw: {
+      title: 'עזרו לנו להמשיך לפעול',
+      body: 'מבקרים רבים שאלו כיצד ניתן לתמוך בעבודה שלנו. נגמר לנו התקציב לכיסוי עלויות השרת — אנחנו זקוקים לעזרתכם, ואם לא נקבל תמיכה ניאלץ לסגור את האתר בקרוב. אפילו תרומה קטנה תעזור לשמור על הכלי החינמי הזה.',
+      cta: 'תרומה דרך PayPal',
+      dismiss: 'אולי מאוחר יותר'
+    },
+    pl: {
+      title: 'Pomóż nam dalej działać',
+      body: 'Wielu odwiedzających pytało, jak mogą wesprzeć naszą pracę. Kończą nam się środki na utrzymanie serwera — bardzo potrzebujemy Twojej pomocy, w przeciwnym razie wkrótce będziemy musieli zamknąć stronę. Nawet mała wpłata pozwala utrzymać to darmowe narzędzie.',
+      cta: 'Wesprzyj przez PayPal',
+      dismiss: 'Może później'
+    },
+    pt: {
+      title: 'Ajude-nos a continuar no ar',
+      body: 'Muitos visitantes perguntaram como apoiar o nosso trabalho. Estamos ficando sem recursos para manter os custos do servidor — precisamos muito da sua ajuda, ou teremos que encerrar em breve. Até uma pequena contribuição mantém esta ferramenta gratuita viva.',
+      cta: 'Doar via PayPal',
+      dismiss: 'Talvez mais tarde'
+    },
+    ru: {
+      title: 'Помогите нам оставаться онлайн',
+      body: 'Многие посетители спрашивали, как поддержать нашу работу. У нас заканчиваются средства на оплату сервера — нам очень нужна ваша помощь, иначе нам придётся скоро закрыть сайт. Даже небольшой вклад поможет сохранить этот бесплатный инструмент.',
+      cta: 'Поддержать через PayPal',
+      dismiss: 'Может быть позже'
+    },
+    vi: {
+      title: 'Giúp chúng tôi duy trì hoạt động',
+      body: 'Nhiều người dùng đã hỏi cách ủng hộ dự án của chúng tôi. Chúng tôi đang thiếu kinh phí duy trì chi phí máy chủ — chúng tôi thực sự cần sự giúp đỡ của bạn, nếu không trang web sẽ phải sớm đóng cửa. Dù chỉ một khoản đóng góp nhỏ cũng giúp công cụ miễn phí này tiếp tục tồn tại.',
+      cta: 'Ủng hộ qua PayPal',
+      dismiss: 'Để sau'
+    },
+    zh: {
+      title: '帮助我们继续运营',
+      body: '许多访客询问如何支持我们的工作。我们目前缺少资金来支付服务器费用——我们非常需要您的帮助，如果得不到支持，网站可能很快就会关闭。哪怕是很小的资助也能帮助这个免费工具继续运行。',
+      cta: '通过 PayPal 捐赠',
+      dismiss: '以后再说'
+    }
+  };
+
+  function getLang() {
+    var m = window.location.pathname.match(/^\/(de|es|it|iw|pl|pt|ru|vi|zh)(\/|$)/);
+    return m ? m[1] : 'en';
+  }
+
+  function isDismissed() {
+    try {
+      var until = parseInt(localStorage.getItem(DISMISS_KEY) || '0', 10);
+      return Date.now() < until;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function dismissFor(days) {
+    try {
+      localStorage.setItem(DISMISS_KEY, String(Date.now() + days * 86400000));
+    } catch (e) {}
+  }
+
+  function injectDonateStyles() {
+    if (document.getElementById('donate-prompt-styles')) return;
+    var style = document.createElement('style');
+    style.id = 'donate-prompt-styles';
+    style.textContent =
+      '#donate-prompt-card{margin:1.5rem auto;padding:1.25rem 1.5rem;max-width:680px;' +
+      'border-radius:12px;border:1px solid #d97706;border-left:5px solid #d97706;' +
+      'background:rgba(217,119,6,0.08);color:inherit;text-align:center;' +
+      'box-shadow:0 4px 16px rgba(0,0,0,0.08);animation:donateFadeIn .35s ease;}' +
+      '[dir="rtl"] #donate-prompt-card{border-left:1px solid #d97706;border-right:5px solid #d97706;}' +
+      '#donate-prompt-card h3{margin:0 0 .5rem;font-size:1.15rem;font-weight:600;color:#b45309;}' +
+      '[data-theme="dark"] #donate-prompt-card h3{color:#fbbf24;}' +
+      '#donate-prompt-card p{margin:0 0 1rem;font-size:.95rem;line-height:1.55;}' +
+      '.donate-prompt-actions{display:flex;gap:.75rem;justify-content:center;align-items:center;flex-wrap:wrap;}' +
+      '.donate-prompt-cta{display:inline-block;padding:.65rem 1.4rem;border-radius:8px;' +
+      'background:#d97706;color:#fff !important;font-weight:600;text-decoration:none;transition:background .2s;}' +
+      '.donate-prompt-cta:hover{background:#b45309;}' +
+      '.donate-prompt-dismiss{background:transparent;border:none;color:inherit;opacity:.75;' +
+      'cursor:pointer;font-size:.9rem;padding:.5rem .75rem;text-decoration:underline;}' +
+      '.donate-prompt-dismiss:hover{opacity:1;}' +
+      '@keyframes donateFadeIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}';
+    document.head.appendChild(style);
+  }
+
+  function renderDonatePrompt(container) {
+    if (!container || isDismissed() || document.getElementById('donate-prompt-card')) return;
+    injectDonateStyles();
+    var lang = getLang();
+    var t = COPY[lang] || COPY.en;
+
+    var card = document.createElement('div');
+    card.id = 'donate-prompt-card';
+    card.setAttribute('role', 'region');
+    card.setAttribute('aria-label', t.title);
+    if (lang === 'iw') card.setAttribute('dir', 'rtl');
+
+    card.innerHTML =
+      '<h3>' + t.title + '</h3>' +
+      '<p>' + t.body + '</p>' +
+      '<div class="donate-prompt-actions">' +
+      '<a href="/donate/" class="donate-prompt-cta">' + t.cta + '</a>' +
+      '<button type="button" class="donate-prompt-dismiss">' + t.dismiss + '</button>' +
+      '</div>';
+
+    card.querySelector('.donate-prompt-cta').addEventListener('click', function () {
+      dismissFor(30);
+    });
+    card.querySelector('.donate-prompt-dismiss').addEventListener('click', function () {
+      dismissFor(7);
+      card.remove();
+    });
+
+    container.appendChild(card);
+  }
+
+  window.scheduleDonatePrompt = function (resultDiv) {
+    if (!resultDiv || isDismissed()) return;
+    if (observer) { observer.disconnect(); observer = null; }
+
+    var banner = document.getElementById('gdpr-banner');
+    if (!banner) {
+      renderDonatePrompt(resultDiv);
+      return;
+    }
+
+    // Wait until the GDPR banner is dismissed so the two never compete
+    observer = new MutationObserver(function () {
+      if (!document.getElementById('gdpr-banner')) {
+        observer.disconnect();
+        observer = null;
+        renderDonatePrompt(resultDiv);
+      }
+    });
+    observer.observe(document.body, { childList: true });
+  };
+})();
